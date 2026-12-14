@@ -1,4 +1,6 @@
 """Secret Santa Bot using Telegram Bot API"""
+import os
+
 import telebot
 
 import db
@@ -14,10 +16,11 @@ def read_token() -> str:
 
 # Initialize bot
 TOKEN = read_token()
-bot = telebot.TeleBot(TOKEN)
+bot = telebot.TeleBot(TOKEN, threaded=False)
 
 # Storage
-conn = db.connect("santa.db")
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "santa.db")
+conn = db.connect(DB_PATH)
 model = SecretSantaModel(conn)
 
 GROUP_CHAT_TYPES = ("supergroup", "channel", "group")
